@@ -17,6 +17,8 @@ if len(LINE) < 1 or len(LINE) > MAX_ENTRY_CHARS or not LINE.strip():
     )
 if "\n" in LINE or "\r" in LINE:
     raise ValueError("entry line must stay one line")
+if LINE != LINE.strip():
+    raise ValueError("entry line must not start or end with whitespace")
 
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8") as f:
